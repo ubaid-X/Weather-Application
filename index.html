@@ -1,75 +1,83 @@
- <!DOCTYPE html>
- <html lang="en">
- <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link rel="stylesheet" href="assets/css/style.css">
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="assets/css/style.css" />
     <title>Weather Application</title>
- </head>
- <body>
+  </head>
+  <body>
     <section class="main-container">
-        <!-- header part with only search bar -->
-        <header class="weather-header">
-            <form class="weather-search">
-                <i class="fa-solid fa-magnifying-glass search-icon"></i>
-                <input type="search" 
-                placeholder="search city here..." 
-                class="search-city">
-            </form>
-        </header>
+      <!-- header part with search bar -->
+      <header class="weather-header">
+        <form class="weather-search">
+          <i class="fa-solid fa-magnifying-glass search-icon"></i>
+          <input
+            type="search"
+            placeholder="Search city here..."
+            class="search-city"
+            autocomplete="off"
+          />
+        </form>
+      </header>
 
-        <!-- main body with showing details of weather -->
-         <main>
-            <div class="weather-data">
-                <h1 class="weather-location"></h1>
-                <p class="weather-date-time"></p>
-                <div class="data">
-                   <p class="checking-weather"></p>
-                   <div class="weather-icon"></div>
-                </div>
-                <p class="weather-temp"></p>
-                <div class="minmax-temp">
-                    <p class="min-temp"></p>
-                    <p class="max-temp"></p>
-                </div>
+      <!-- main body with weather details -->
+      <main>
+        <div class="weather-data">
+          <h1 class="weather-location"></h1>
+          <p class="weather-date-time"></p>
+          <div class="data">
+            <p class="checking-weather"></p>
+            <div class="weather-icon"></div>
+          </div>
+          <p class="weather-temp"></p>
+          <div class="minmax-temp">
+            <p class="min-temp"></p>
+            <p class="max-temp"></p>
+          </div>
+        </div>
+
+        <!-- extra data: feels like, humidity, wind, pressure -->
+        <section class="weather-extra-data">
+          <div class="weather-card">
+            <i class="fa-solid fa-thermometer-half"></i>
+            <div>
+              <p>Feels Like</p>
+              <p class="weather-feels-like"></p>
             </div>
-
-            <!-- extra data showing like wind,feel likes etc -->
-            <section class="weather-extra-data">
-                <div class="weather-card">
-                    <i class="fa-solid fa-droplet rain-droplet-icon"></i>
-                    <div>
-                        <p>Feels Like</p>
-                        <p class="weather-feels-like"></p>
-                    </div>
-                </div>
-                <div class="weather-card"> 
-                    <i class="fa-solid fa-droplet rain-droplet-icon"></i>
-                    <div>
-                        <p>Humidity</p>
-                        <p class="weather-humidity"></p>
-                    </div>
-                </div>
-                <div class="weather-card">
-                    <i class="fa-solid fa-wind weather-wind-icon"></i>
-                    <div>
-                        <p>Wind</p>
-                        <p class="weather-wind"></p>
-                    </div>
-                </div>
-                <div class="weather-card">
-                    <i class="fa-solid fa-tachometer-alt-fast weather-pressure-icon"></i>
-                    <div>
-                        <p>Pressure</p>
-                        <p class="weather-pressure"></p>
-                    </div>
-                </div>
-            </section>
-         </main>
+          </div>
+          <div class="weather-card">
+            <i class="fa-solid fa-droplet"></i>
+            <div>
+              <p>Humidity</p>
+              <p class="weather-humidity"></p>
+            </div>
+          </div>
+          <div class="weather-card">
+            <i class="fa-solid fa-wind"></i>
+            <div>
+              <p>Wind Speed</p>
+              <p class="weather-wind"></p>
+            </div>
+          </div>
+          <div class="weather-card">
+            <i class="fa-solid fa-gauge"></i>
+            <div>
+              <p>Pressure</p>
+              <p class="weather-pressure"></p>
+            </div>
+          </div>
+        </section>
+      </main>
     </section>
 
-    <!-- to link javascript here -->
-     <script src="assets/js/script.js"></script>
- </body>
- </html>
+    <script src="assets/js/script.js"></script>
+  </body>
+</html>

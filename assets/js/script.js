@@ -20,9 +20,8 @@ const getCountryName = (code) => {
 }
 
 // to get the actual time 
-const getDateTime = (dt,) => {
+const getDateTime = (dt) => {
     let currDate = new Date(dt * 1000);
-    console.log(currDate);
     const options = {
         weekday: "long",
         year: "numeric",
@@ -30,7 +29,6 @@ const getDateTime = (dt,) => {
         day: "numeric",
         hour: "numeric",
         minute: "numeric",
-        // second: "numeric"
     };
     return new Intl.DateTimeFormat('en-US', options).format(currDate);
 };
@@ -38,10 +36,13 @@ const getDateTime = (dt,) => {
 
 const fetchData = async () => {
     try {
-        const url = `https://api.openweathermap.org/data/2.5/weather?q=${city}&APPID=e7ea2a087574dcbcb4fa21b7fb7fcb26`;
+        const url = `https://api.openweathermap.org/data/2.5/weather?q=${city}&units=metric&APPID=e7ea2a087574dcbcb4fa21b7fb7fcb26`;
         const response = await fetch(url);
         const data = await response.json();
-        // console.log(data);
+
+        if (!response.ok) {
+            throw new Error(data.message || 'City not found');
+        }
 
         // extracting important info 
         const { main, name, weather, wind, sys, dt, } = data;
@@ -51,32 +52,29 @@ const fetchData = async () => {
 
         // showing the data on UI
         weather_location.textContent = `${name}, ${country}`;
-        weather_dt.textContent = getDateTime(dt,);
+        weather_dt.textContent = getDateTime(dt);
         checking_weather.textContent = weather[0].main;
         weather_icon.innerHTML = `<img src="https://openweathermap.org/img/wn/${weather[0].icon}@4x.png" />`;
-        weather_temp.innerHTML = `${main.temp.toFixed()}&#176`;
-        min_temp.innerHTML = `${main.temp_min.toFixed()}&#176`;
-        max_temp.innerHTML = `${main.temp_max.toFixed()}&#176`;
-        weather_feels_like.innerHTML = `${main.feels_like.toFixed(2)}&#176`;
+        weather_temp.innerHTML = `${main.temp.toFixed()}&#176C`;
+        min_temp.innerHTML = `Min: ${main.temp_min.toFixed()}&#176C`;
+        max_temp.innerHTML = `Max: ${main.temp_max.toFixed()}&#176C`;
+        weather_feels_like.innerHTML = `${main.feels_like.toFixed(1)}&#176C`;
         weather_humidity.innerHTML = `${main.humidity}%`;
         weather_wind.innerHTML = `${wind.speed} m/s`;
         weather_pressure.innerHTML = `${main.pressure} hPa`;
 
     } catch (error) {
-        alert(error);
+        alert('Error: ' + error.message);
     }
 };
 
 // search functionality
 searchForm.addEventListener('submit', (e) => {
     e.preventDefault();
-    console.log("form submitted");
     let cityName = document.querySelector('.search-city');
     city = cityName.value;
     cityName.value = "";
     fetchData();
 });
 
-
-
-document.body.addEventListener('load', fetchData());
+document.addEventListener('DOMContentLoaded', fetchData);
