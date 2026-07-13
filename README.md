@@ -1,4 +1,6 @@
 # Weather Application
+---
+link: [click here to view the live application]()
 
 A modern, responsive web application that provides real-time weather information for any location worldwide. Built with vanilla JavaScript, this application delivers current weather conditions, temperature metrics, and atmospheric data with an intuitive and visually appealing user interface.
 

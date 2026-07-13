@@ -12,6 +12,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
+    flex-direction: column;
 }
 
 .main-container {
@@ -178,6 +179,21 @@ input[type='search']::-webkit-search-cancel-button {
 .weather-card div p:last-child {
     font-weight: 700;
     font-size: 1rem;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 2rem;
+    font-size: 0.9rem;
+    color: #f7f7f7;
+}
+.footer a {
+    color: #f7f7f7;
+    text-decoration: none;
+    font-weight: 600;
+}
+.footer a:hover {
+    text-decoration: underline;
 }
 
 /* Tablet & Larger Screens */
