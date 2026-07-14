@@ -16,7 +16,7 @@ let city = "islamabad";
 
 // to get the actual country name 
 const getCountryName = (code) => {
-    return new Intl.DisplayNames([code], { type: 'region' }).of(code);
+    return new Intl.DisplayNames('en', { type: 'region' }).of(code);
 }
 
 // to get the actual time 
@@ -33,13 +33,14 @@ const getDateTime = (dt) => {
     return new Intl.DateTimeFormat('en-US', options).format(currDate);
 };
 
-
 const fetchData = async () => {
     try {
-        const url = `https://api.openweathermap.org/data/2.5/weather?q=${city}&units=metric&APPID=e7ea2a087574dcbcb4fa21b7fb7fcb26`;
+        // const url = `https://api.openweathermap.org/data/2.5/weather?q=${city}&units=metric&APPID=`;
+        const url = `/api/weather?city=${city}`;
+
         const response = await fetch(url);
         const data = await response.json();
-
+        console.log(data);
         if (!response.ok) {
             throw new Error(data.message || 'City not found');
         }
